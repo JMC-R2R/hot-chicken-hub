@@ -10122,9 +10122,9 @@ boot();
     const cl = isClient();
     if (cl) {
       if (r.not_approved) warn.push('Picking a new photo marks your <b>Not approved</b> note as done. Then check the post and click Approve when you\'re happy.');
-      if (!cl && ['live', 'scheduled'].includes(r.client_status)) warn.push('This is already ' + (r.client_status === 'live' ? 'live' : 'scheduled') + '. We\'ll be told, so we can update it there too.');
+      if (['live', 'scheduled'].includes(r.client_status)) warn.push('This is already ' + (r.client_status === 'live' ? 'live' : 'scheduled') + '. We\'ll be told, so we can update it there too.');
     } else if (r.approved) warn.push('<b>' + esc(CLIENT_NAME || 'The client') + ' has approved this.</b> Replacing the image sends it back to them for approval.');
-    if (['live', 'scheduled'].includes(r.client_status)) warn.push('This is already ' + (r.client_status === 'live' ? 'live' : 'scheduled')
+    if (!cl && ['live', 'scheduled'].includes(r.client_status)) warn.push('This is already ' + (r.client_status === 'live' ? 'live' : 'scheduled')
       + '. Only the hub copy changes here: update the ' + (k === 'gbp' ? 'Google post' : k === 'linkedin' ? 'LinkedIn article' : 'page on the website') + ' too.');
     const ov = document.createElement('div');
     ov.className = 'rimg-ov';
